@@ -169,9 +169,67 @@ h3 {
   right: 0;
 }
 
+.desktop-nav .download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 500;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.desktop-nav .download-link::after {
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  content: "↓";
+  transition: transform .2s ease;
+}
+
+.desktop-nav .download-link:hover,
+.desktop-nav .download-link:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.desktop-nav .download-link:hover::after,
+.desktop-nav .download-link:focus-visible::after {
+  right: auto;
+  transform: translateY(2px);
+}
+
 .desktop-nav a span {
   margin-right: 4px;
   color: var(--accent);
+}
+
+.mobile-nav .download-link {
+  margin: 10px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.mobile-nav .download-link span {
+  color: inherit;
+  font-weight: 500;
+}
+
+.mobile-nav .download-link b {
+  color: var(--paper);
+  font-size: 16px;
+}
+
+.mobile-nav .download-link:hover,
+.mobile-nav .download-link:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .menu-toggle {
@@ -995,21 +1053,32 @@ summary:focus-visible {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 34px;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 88px);
 }
 
 .contact-title {
   margin: 17px 0 0;
-  font-size: clamp(64px, 9vw, 124px);
+  font-size: clamp(58px, 7.5vw, 104px);
   font-weight: 600;
   letter-spacing: -.075em;
   line-height: .88;
 }
 
+.contact-lead {
+  max-width: 430px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
 .contact-details {
-  padding-bottom: 5px;
+  margin-top: 38px;
+  padding: 19px 20px;
+  border-left: 2px solid var(--accent);
+  background: rgb(244 239 228 / 58%);
 }
 
 .email-link {
@@ -1041,6 +1110,102 @@ summary:focus-visible {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.9;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 10px 10px 0 rgb(35 49 65 / 8%);
+}
+
+.form-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: var(--ink);
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.form-field label span {
+  color: var(--accent);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 12px var(--body);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #85837e;
+}
+
+.form-field textarea {
+  min-height: 142px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--accent);
+  outline: 0;
+  box-shadow: 0 0 0 2px rgb(198 80 56 / 13%);
+}
+
+.form-submit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-form .button {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.contact-form .button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.contact-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.contact-status[data-state="success"] {
+  color: #315d44;
+}
+
+.contact-status[data-state="error"] {
+  color: #a63e2c;
 }
 
 .site-footer {
@@ -1336,11 +1501,30 @@ summary:focus-visible {
     font-size: clamp(66px, 18vw, 96px);
   }
 
+  .contact-form {
+    gap: 17px 12px;
+    padding: 22px;
+  }
+
   .site-footer {
     flex-direction: column;
     gap: 11px;
     margin-top: 50px;
     font-size: 8px;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;
+    padding: 19px;
+  }
+
+  .form-field-wide {
+    grid-column: auto;
+  }
+
+  .form-submit {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
 
