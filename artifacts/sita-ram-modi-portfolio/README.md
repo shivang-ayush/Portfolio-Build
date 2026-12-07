@@ -33,6 +33,14 @@ The repository-root `netlify.toml` builds this portfolio with
 `vite.config.ts`. The publish setting points to the directory containing the
 built `index.html`, not to the HTML file itself or the mockup sandbox output.
 
+## GitHub Pages deployment
+
+The repository-root `.github/workflows/deploy-pages.yml` builds the portfolio
+and deploys `artifacts/sita-ram-modi-portfolio/dist/public` to GitHub Pages.
+Choose **GitHub Actions** as the Pages publishing source in the repository's
+Settings → Pages. Configure any custom domain there as well as with its DNS
+provider. The build output includes the standalone script and `cv.pdf`.
+
 ## Editing
 
 - Change text and section order in `index.html`.

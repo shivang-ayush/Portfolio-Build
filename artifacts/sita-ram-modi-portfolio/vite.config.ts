@@ -6,17 +6,20 @@ const port = Number(process.env.PORT || 5173);
 const root = import.meta.dirname;
 const output = path.join(root, "dist/public");
 
-const copyStandaloneScript = {
-  name: "copy-standalone-script",
+const copyStandaloneAssets = {
+  name: "copy-standalone-assets",
   async closeBundle() {
-    await copyFile(path.join(root, "script.js"), path.join(output, "script.js"));
+    await Promise.all([
+      copyFile(path.join(root, "script.js"), path.join(output, "script.js")),
+      copyFile(path.join(root, "cv.pdf"), path.join(output, "cv.pdf")),
+    ]);
   },
 };
 
 export default defineConfig({
   base: process.env.BASE_PATH || "/",
   root,
-  plugins: [copyStandaloneScript],
+  plugins: [copyStandaloneAssets],
   build: {
     outDir: "dist/public",
     emptyOutDir: true,
